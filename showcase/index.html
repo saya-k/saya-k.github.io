@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holiday WebAR · 节日互动贺卡</title>
+<meta name="description" content="Choose a 10-second holiday film or open an interactive WebAR postcard. 四部节日短片，两款互动贺卡，手机浏览器直接体验。">
+<link rel="canonical" href="https://saya-k.github.io/showcase/">
+<script>if(!/^zh/i.test(navigator.language))document.documentElement.lang='en'</script>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#faf7ef;--ink:#113e35;--red:#b43922;--rule:#d4d8ca}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+:lang(zh) .en,:lang(en) .zh{display:none}
+a,button{color:inherit;text-underline-offset:.22em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:5px}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header,footer,main{width:min(1088px,90%);margin:auto}
+header,footer{padding:20px 0;font-size:14px}
+header{border-bottom:1px solid var(--rule)}
+.logo{font:bold 23px/1 Georgia,serif;letter-spacing:-.8px}
+.logo b{margin-right:.35em;color:var(--red)}
+button{cursor:pointer;background:none;border:1px solid var(--rule);border-radius:6px;padding:.35em .8em;font:inherit}
+section{margin:44px 0 60px}
+h1,h2,p{margin:0}
+h1,h2{font:600 clamp(32px,4vw,54px)/1.2 Georgia,"Songti SC",serif;letter-spacing:-.04em}
+p{margin-top:12px;color:#446157}
+.label{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.14em;color:var(--red);margin-bottom:10px}
+.films{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:26px}
+.films a{text-decoration:none}
+.frame{position:relative;display:block;overflow:hidden;aspect-ratio:3/4;border-radius:12px;background:#234b3c}
+.films a:nth-child(2) .frame{background:#492d51}
+.films a:nth-child(3) .frame{background:#846247}
+.films a:nth-child(4) .frame{background:#304566}
+video{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.frame::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#0819109c)}
+.time,.play{position:absolute;color:white;z-index:1}
+.time{bottom:18px;right:16px;font:600 13px/1.5 ui-monospace,monospace}
+.play{bottom:14px;left:14px;display:grid;place-items:center;border-radius:50%;background:var(--paper);width:38px;height:38px}
+.play::before{content:"";border:7px solid transparent;border-left:11px solid var(--ink);margin-left:11px}
+.films a:hover .play{background:#ffcc7f}
+.films .row{font-weight:650;font-size:18px;margin:9px 2px 0;gap:4px}
+.row::after{content:"↗";font:20px/1 system-ui}
+.ar{border-top:1px solid var(--rule);padding-top:40px;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:44px}
+h2{font-size:clamp(30px,3vw,42px)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 12px}
+.actions a{font-weight:600;font-size:15px;background:var(--ink);color:white;padding:10px 19px;border-radius:6px;text-decoration:none}
+.actions a:hover{background:#236256}
+.targets{display:flex;gap:3%}
+.targets a{width:31.33%}
+img{display:block;width:100%;aspect-ratio: .71;object-fit:cover;border-radius:7px}
+small{display:block;color:#496259;font-size:14px}
+aside small{text-align:center;margin-top:12px}
+footer{border-top:1px solid var(--rule);padding-bottom:38px}
+@media(max-width:760px){
+ header,footer,main{width:91%}
+ section{margin:30px 0 38px}
+ .films{grid-template-columns:1fr 1fr;gap:17px 12px}
+ .films .row{font-size:15px;margin-top:6px}
+ .ar{grid-template-columns:1fr;gap:24px;padding-top:30px}
+ .actions a{font-size:14px;padding:10px 13px}
+ .logo{font-size:20px}
+ .time{bottom:14px;right:11px}
+ .play{bottom:10px;left:10px;width:32px;height:32px}
+ nav{gap:10px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><b aria-hidden="true">✳</b>Holiday WebAR</div>
+<nav><a href="https://github.com/saya-k/saya-k.github.io">GitHub</a><button type="button" id="language" hidden><span class="zh">English</span><span class="en">中文</span></button></nav>
+</header>
+<main>
+<section>
+<div class="label">01 &nbsp;/&nbsp; SHORT FILMS</div>
+<h1><span class="zh">选一份节日祝福</span><span class="en">Pick a holiday greeting</span></h1>
+<p class="zh">每部短片约 10 秒。点开播放，再轻触左上角的扬声器听祝福。</p>
+<p class="en">Choose a 10-second film. Tap the speaker in the top left to turn on sound.</p>
+<div class="films">
+<a href="../Christmas-1/"><span class="frame"><video muted playsinline preload="metadata" aria-hidden="true" src="../Christmas-1/8thwall-test/assets/Christmas.mp4#t=0.8"></video><span class="play"></span><span class="time">0:10</span></span><span class="row"><span class="zh">圣诞节</span><span class="en">Christmas</span></span></a>
+<a href="../Halloween-1/"><span class="frame"><video muted playsinline preload="metadata" aria-hidden="true" src="../Halloween-1/8thwall-test/assets/Halloween.mp4#t=0.8"></video><span class="play"></span><span class="time">0:10</span></span><span class="row"><span class="zh">万圣节</span><span class="en">Halloween</span></span></a>
+<a href="../Easter-1/"><span class="frame"><video muted playsinline preload="metadata" aria-hidden="true" src="../Easter-1/8thwall-test/assets/Easter.mp4#t=0.8"></video><span class="play"></span><span class="time">0:10</span></span><span class="row"><span class="zh">复活节</span><span class="en">Easter</span></span></a>
+<a href="../july4-1/"><span class="frame"><video muted playsinline preload="metadata" aria-hidden="true" src="../july4-1/8thwall-test/assets/july4.mp4#t=0.8"></video><span class="play"></span><span class="time">0:10</span></span><span class="row"><span class="zh">美国独立日</span><span class="en">Fourth of July</span></span></a>
+</div>
+</section>
+<section class="ar">
+<div>
+<div class="label">02 &nbsp;/&nbsp; WEBAR POSTCARDS</div>
+<h2><span class="zh">拆开写给你的贺卡</span><span class="en">Open a postcard for you</span></h2>
+<p class="zh">在另一台设备上放大一张识别图。用手机选择贺卡，允许相机访问，输入昵称，再对准图案。信封出现后，轻点拆开。</p>
+<p class="en">Open a target image on another screen. On your phone, choose a postcard, allow camera access and enter a nickname. Scan the image, then tap the envelope.</p>
+<div class="actions">
+<a href="../Christmas/"><span class="zh">圣诞贺卡</span><span class="en">Christmas</span> ↗</a>
+<a href="../Halloween/"><span class="zh">万圣节贺卡</span><span class="en">Halloween</span> ↗</a>
+</div>
+<small class="zh">没有相机？<a href="../Christmas/?pcTest=1">打开预览</a>，选择 PC test mode。</small>
+<small class="en">No camera? <a href="../Christmas/?pcTest=1">Try the preview</a> and select PC test mode.</small>
+</div>
+<aside>
+<div class="targets">
+<a href="../Christmas/targets/1.png"><img src="../Christmas/targets/1.png" alt="雪人 · Snowman"></a>
+<a href="../Christmas/targets/2.png"><img src="../Christmas/targets/2.png" alt="驯鹿 · Reindeer"></a>
+<a href="../Christmas/targets/3.png"><img src="../Christmas/targets/3.png" alt="姜饼人 · Gingerbread man"></a>
+</div>
+<small class="zh">点击任意识别图放大</small><small class="en">Select a target to view it full size</small>
+</aside>
+</section>
+</main>
+<footer><span>Holiday WebAR &nbsp; / &nbsp; saya-k</span><a href="https://github.com/saya-k/saya-k.github.io/issues"><span class="zh">问题反馈</span><span class="en">Feedback</span> ↗</a></footer>
+<script>
+const button = document.getElementById('language')
+button.hidden = false
+button.addEventListener('click', () => {
+ const page = document.documentElement
+ page.lang = page.lang === 'en' ? 'zh-CN' : 'en'
+})
+</script>
+</body>
+</html>
